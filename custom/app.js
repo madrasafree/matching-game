@@ -419,7 +419,7 @@ $("#words_hide-btn").click(function () {
 
 });
 
-parent.postMessage(document.body.offsetHeight + "px", "*");
+parent.postMessage(document.querySelector(".game").offsetHeight + "px", "*");
 
 window.addEventListener("message", function (event) {
     if (event.data.username) {

@@ -554,3 +554,86 @@ html {
     transition: 500ms ease;
     animation: confettiRain 5s infinite;
 }
+
+/* ------------------------------------------------------------------ */
+/* Embedded in an iframe (courses, mobile app)                         */
+/*                                                                     */
+/* The course sets a fixed iframe height, often with scrolling="no",   */
+/* so whatever does not fit is unreachable. "embedded" is set in       */
+/* index.html. <body> becomes the scroller, which works even with      */
+/* scrolling="no".                                                     */
+/* ------------------------------------------------------------------ */
+
+html.embedded {
+    height: 100%;
+    overflow: hidden;
+}
+
+html.embedded body {
+    height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+html.embedded .words_list {
+    margin: 0;
+}
+
+html.embedded #cards-container {
+    box-sizing: border-box;
+}
+
+html.embedded #popup_container {
+    display: flex;
+}
+
+html.embedded .popup {
+    position: static;
+    transform: none;
+    margin: auto;
+}
+
+/* Not enough height for the full layout: spend it on the cards. */
+@media (max-height: 760px) {
+    html.embedded .image-container {
+        display: none;
+    }
+
+    html.embedded .above_board {
+        width: 95%;
+        padding: 4px 0;
+    }
+
+    html.embedded .above_board .instructions {
+        font-size: 18px;
+    }
+
+    html.embedded .explanation-container {
+        margin-bottom: 0;
+    }
+
+    html.embedded .timer-container h2 {
+        font-size: 20px;
+    }
+
+    html.embedded .restart-btn {
+        margin: 0 8px;
+        font-size: 24px;
+    }
+
+    html.embedded #cards-container {
+        padding: 4px;
+    }
+
+    html.embedded .card {
+        min-height: 54px;
+        margin: 4px 0;
+        line-height: 1.1;
+    }
+}
+
+/* Falling confetti must not catch taps meant for the buttons under it. */
+.confetti {
+    pointer-events: none;
+}
